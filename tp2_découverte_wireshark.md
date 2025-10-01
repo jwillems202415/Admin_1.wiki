@@ -4,11 +4,11 @@
 
 **Interfaces disponibles**
 
-![](/home/he202415/.var/app/com.github.marktext.marktext/config/marktext/images/2025-09-30-20-50-11-image.png)
+<img width="2050" height="1166" alt="image" src="https://github.com/user-attachments/assets/daaffc95-69e5-4440-90ec-ebd297775a5b" />
 
 **Délimitation de l'interface**
 
-![](/home/he202415/.var/app/com.github.marktext.marktext/config/marktext/images/2025-09-30-20-54-01-image.png)
+<img width="2050" height="1166" alt="image" src="https://github.com/user-attachments/assets/87f8b768-1310-40ba-8626-94811fe8d809" />
 
 1. La liste des paquets ;
 
@@ -18,7 +18,7 @@
 
 **Analyse d'un premier paquet**
 
-![](/home/he202415/.var/app/com.github.marktext.marktext/config/marktext/images/2025-09-30-20-58-15-image.png)
+<img width="2050" height="1166" alt="image" src="https://github.com/user-attachments/assets/fec6d135-8c6b-47e8-b1aa-674bd6c2aa11" />
 
 1. Adresse IP souce → `192.168.178.149` ;
 
