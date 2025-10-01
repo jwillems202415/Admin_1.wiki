@@ -4,11 +4,11 @@
 
 **Interfaces disponibles**
 
-<img width="2050" height="1166" alt="image" src="https://github.com/user-attachments/assets/daaffc95-69e5-4440-90ec-ebd297775a5b" />
+<img alt="image" src="https://github.com/user-attachments/assets/daaffc95-69e5-4440-90ec-ebd297775a5b" />
 
 **Délimitation de l'interface**
 
-<img width="2050" height="1166" alt="image" src="https://github.com/user-attachments/assets/87f8b768-1310-40ba-8626-94811fe8d809" />
+<img alt="image" src="https://github.com/user-attachments/assets/87f8b768-1310-40ba-8626-94811fe8d809" />
 
 1. La liste des paquets ;
 
@@ -18,7 +18,7 @@
 
 **Analyse d'un premier paquet**
 
-<img width="2050" height="1166" alt="image" src="https://github.com/user-attachments/assets/fec6d135-8c6b-47e8-b1aa-674bd6c2aa11" />
+<img alt="image" src="https://github.com/user-attachments/assets/fec6d135-8c6b-47e8-b1aa-674bd6c2aa11" />
 
 1. Adresse IP souce → `192.168.178.149` ;
 
