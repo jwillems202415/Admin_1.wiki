@@ -2,7 +2,7 @@
 
 ## 2. Découverte de l'en-tête TCP
 
-![](/home/he202415/.var/app/com.github.marktext.marktext/config/marktext/images/2025-10-05-17-34-10-image.png)
+<img width="2050" height="1286" alt="image" src="https://github.com/user-attachments/assets/7ef94609-d7d6-4dfc-abbb-8ca828655d52" />
 
 | id.       | Champ                   | Exemple de valeur                                                         | #bits    | Utilité                                                                 |
 | --------- | ----------------------- | ------------------------------------------------------------------------- | -------- | ----------------------------------------------------------------------- |
