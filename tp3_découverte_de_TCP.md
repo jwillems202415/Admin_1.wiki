@@ -48,13 +48,13 @@
 
 1. La taille du payload ainsi que celle de l'en-tête sont trouvables ici dans Wireshark :
    
-   ![](/home/he202415/.var/app/com.github.marktext.marktext/config/marktext/images/2025-10-06-16-55-04-image.png)
+   <img alt="image" src="https://github.com/user-attachments/assets/7c985512-a33b-44c8-a03e-f1a2e5116149" />
    
    Pour calculer la taille totale, soit la taille du segment TCP, il suffit d'additionner ces deux valeurs entre elles.
 
 2. Dans le cas de ce paquet-ci :
    
-   ![](/home/he202415/.var/app/com.github.marktext.marktext/config/marktext/images/2025-10-06-16-57-41-image.png)
+   <img alt="image" src="https://github.com/user-attachments/assets/ce52bf7f-9e04-4d61-8ba5-a27a06221819" />
    
    Le port source est le 443 sur un serveur, soit le port pour HTTPS. Cela est normal puisque ce paquet a été initié lorsque je récupérais des pages sur le web.
    
@@ -64,7 +64,7 @@
 
 4. Voici le résultat obtenu lors d'une connexion vers http://httpforever.com/ :
    
-   ![](/home/he202415/.var/app/com.github.marktext.marktext/config/marktext/images/2025-10-07-09-55-25-image.png)
+   <img alt="image" src="https://github.com/user-attachments/assets/88d61a36-0823-4f11-912b-51548eb84ecb" />
    
    On voit les données échangées en clair.
    
@@ -74,7 +74,7 @@
    
    1. Pour établir un lien TCP, les drapeux SYN et ACK sont utilisés :
       
-      ![](/home/he202415/.var/app/com.github.marktext.marktext/config/marktext/images/2025-10-07-10-02-52-image.png)
+      <img alt="image" src="https://github.com/user-attachments/assets/db0b818e-9cd2-414e-9110-8d7c6a4fbbab" />
    
    2. Voici la séquence typique :
       
@@ -93,8 +93,8 @@
       2. Destinataire → FIN, ACK « OK bien reçu, moi aussi. »
       
       3. Initiateur → ACK « OK, bien reçu. »
-      
-      ![](/home/he202415/.var/app/com.github.marktext.marktext/config/marktext/images/2025-10-07-10-08-41-image.png)
+         
+   <img alt="image" src="https://github.com/user-attachments/assets/1e5637b2-f70e-4f59-8ad0-833549c0147f" />
 
 ## Sources
 
