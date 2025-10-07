@@ -36,7 +36,6 @@
 4. Vulgairement dit, on a un gros ensemble de données à transmettre. TCP ne va pas tout envoyer d'un coup, on va segmenter ces données. Chacun de ces segments pourra être identifié par un numéro.
    Dans l'en-tête, ce numéro va identifier le numéro du premier octet de données dans l'ensemble du flux de données transmis, de sorte à pouvoir reconstituer ce dernier si nécessaire mais aussi détecter les pertes lors de la transmission. [5]
    
-   
    Dans Wireshark, l'option d'affichage de numéros de séquence relatifs sert à ceci : Dans une transmission TCP classique, le numéro de séquence ne commence jamais à 0 pour des raisons de sécurité (car imprévisible). Or, Wireshark va offrir de considérer le premier numéro de la séquence comme 0 de sorte à améliorer la lisibilité des informations.
 
 5. Ce champ va permettre au destinataire d'indiquer à l'expéditeur le numéro du segment prochainement attendu. Cela permet de vérifier qu'il n'y ait pas eu de pertes lors de la transmission d'un segment. [5]
@@ -46,6 +45,56 @@
 6. Le champ Window permet à chaque intervenant d'indiquer à l'autre la quantité de données qu'il est en mesure de recevoir et traiter correctement. Ça évite de surcharger l'un et donc de finalement compromettre la transmission.
 
 ## 4. Le payload TCP
+
+1. La taille du payload ainsi que celle de l'en-tête sont trouvables ici dans Wireshark :
+   
+   ![](/home/he202415/.var/app/com.github.marktext.marktext/config/marktext/images/2025-10-06-16-55-04-image.png)
+   
+   Pour calculer la taille totale, soit la taille du segment TCP, il suffit d'additionner ces deux valeurs entre elles.
+
+2. Dans le cas de ce paquet-ci :
+   
+   ![](/home/he202415/.var/app/com.github.marktext.marktext/config/marktext/images/2025-10-06-16-57-41-image.png)
+   
+   Le port source est le 443 sur un serveur, soit le port pour HTTPS. Cela est normal puisque ce paquet a été initié lorsque je récupérais des pages sur le web.
+   
+   HTTPS utilise TCP car celui-ci, contrairement à UDP, garantit et assure l'intégrité des informations transmises.
+
+3. Dans les deux sens. Le client va échanger des informations avec le serveur et vice-versa. TCP n'est pas une diffusion.
+
+4. Voici le résultat obtenu lors d'une connexion vers http://httpforever.com/ :
+   
+   ![](/home/he202415/.var/app/com.github.marktext.marktext/config/marktext/images/2025-10-07-09-55-25-image.png)
+   
+   On voit les données échangées en clair.
+   
+   Wireshark se base sur les numéros de segments de la transmission pour assembler cette présentation.
+   
+   ## 5. Ouverture et fermeture de connexion TCP
+   
+   1. Pour établir un lien TCP, les drapeux SYN et ACK sont utilisés :
+      
+      ![](/home/he202415/.var/app/com.github.marktext.marktext/config/marktext/images/2025-10-07-10-02-52-image.png)
+   
+   2. Voici la séquence typique :
+      
+      1. Initiateur → SYN « Je veux qu'on se synchronise »
+      
+      2. Destinataire → SYN, ACK « OK, moi aussi, ça marche »
+      
+      3. Intitiateur → ACK « OK »
+   
+   3. Les valeurs des premiers numéros de séquence sont générées aléatoirement pour des raisons de sécurité.
+   
+   4. Pour la fin d'une connexion, la séquence est la suivante :
+      
+      1. Initiateur → FIN (, ACK) « Je veux mettre fin à la connexion. »
+      
+      2. Destinataire → FIN, ACK « OK bien reçu, moi aussi. »
+      
+      3. Initiateur → ACK « OK, bien reçu. »
+      
+      ![](/home/he202415/.var/app/com.github.marktext.marktext/config/marktext/images/2025-10-07-10-08-41-image.png)
 
 ## Sources
 
@@ -59,4 +108,4 @@
 
 5. [Syllabus Admin 1, 2.3 Le protocole TCP - V. Van den Schriek](https://vvandenschrieck.github.io/syllabus-admin-I/2-couche-transport/2.3.%20TCP.html)
 
-
+6. [wireshark.org - How do I determine a TCP segment’s length](https://osqa-ask.wireshark.org/questions/4178/how-do-i-determine-a-tcp-segments-length/)
