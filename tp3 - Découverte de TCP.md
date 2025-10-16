@@ -93,7 +93,7 @@
       2. Destinataire → FIN, ACK « OK bien reçu, moi aussi. »
       
       3. Initiateur → ACK « OK, bien reçu. »
-         
+   
    <img alt="image" src="https://github.com/user-attachments/assets/1e5637b2-f70e-4f59-8ad0-833549c0147f" />
 
 ## Sources
