@@ -4,15 +4,15 @@
 
 1. Une seule conversation.
    
-   ![](/home/he202415/.var/app/com.github.marktext.marktext/config/marktext/images/2025-10-15-16-35-22-image.png)
+   <img alt="image" src="https://github.com/user-attachments/assets/8169f140-a74b-40c9-a3ea-fc7a266796b9" />
 
 2. - Cette connexion semble concerner la transmission d'une image.
-     
-     ![](/home/he202415/.var/app/com.github.marktext.marktext/config/marktext/images/2025-10-15-16-42-02-image.png)
+
+     <img alt="image" src="https://github.com/user-attachments/assets/14559c80-bcba-4e15-b33b-ff07e5f22c16" />
    
    - Les numéros des trames commençant cette connexion sont le 1, 2 et 3, du fait de la présence de SYN dans la 1, SYN ACK dans la 2 et enfin ACK dans la 3.
      
-     ![](/home/he202415/.var/app/com.github.marktext.marktext/config/marktext/images/2025-10-15-16-40-22-image.png)
+     <img alt="image" src="https://github.com/user-attachments/assets/a74336c7-4b8c-4eee-bbbd-44b27036d68a" />
 
 3. - _Question pas tout-à-fait claire ?_
    
@@ -22,15 +22,15 @@
 
 4. - Sens client vers serveur.
      
-     ![](/home/he202415/.var/app/com.github.marktext.marktext/config/marktext/images/2025-10-15-16-51-29-image.png)
+     <img alt="image" src="https://github.com/user-attachments/assets/df93a7a1-8310-43af-bb31-118f9094522e" />
    
    - Sens serveur vers client.
      
-     ![](/home/he202415/.var/app/com.github.marktext.marktext/config/marktext/images/2025-10-15-16-52-22-image.png)
+     <img alt="image" src="https://github.com/user-attachments/assets/326d3738-e0cb-42db-8c32-21067f251866" />
 
 5. La trames impliquées dans la terminaison de la connexion sont les trames 38, 39 et 40, du fait de la présence du drapeau FIN dès la 38.
    
-   ![](/home/he202415/.var/app/com.github.marktext.marktext/config/marktext/images/2025-10-15-16-54-46-image.png)
+   <img alt="image" src="https://github.com/user-attachments/assets/0639d963-464a-4400-9bf2-d35d1afb4136" />
 
 ## 3. Retransmissions
 
@@ -40,7 +40,7 @@
    
    - Il augmente.
      
-     ![](/home/he202415/.var/app/com.github.marktext.marktext/config/marktext/images/2025-10-15-17-08-59-image.png)
+     <img alt="image" src="https://github.com/user-attachments/assets/80528d39-03a3-4ccd-b0c3-e68023acefce" />
    
    - Cette capture semble indiquer un éventuel de connexion entre les deux intervenants de la transmission. On constate ici que le même segment est renvoyé plusieurs fois et aucun retour n'est founi par le destinataire de celui-ci.
 
@@ -62,7 +62,7 @@
 
 - Voici un segment portant ces options TCP :
   
-  ![](/home/he202415/.var/app/com.github.marktext.marktext/config/marktext/images/2025-10-16-11-16-44-image.png)
+   <img alt="image" src="https://github.com/user-attachments/assets/847e224b-d43f-4e53-affa-6a6936cc88c5" />
 
 - La longueur « de base » d'un en-tête TCP est 20 octets (donc quand le champ options est vide et vaut donc 0 octet). Puisqu'ici le champ des options a un poids de 12 octets, cela signifie qu'au total l'en-tête a un poids de 32 octets.
 
