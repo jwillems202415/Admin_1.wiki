@@ -7,7 +7,7 @@
    <img alt="image" src="https://github.com/user-attachments/assets/8169f140-a74b-40c9-a3ea-fc7a266796b9" />
 
 2. - Cette connexion semble concerner la transmission d'une image.
-
+     
      <img alt="image" src="https://github.com/user-attachments/assets/14559c80-bcba-4e15-b33b-ff07e5f22c16" />
    
    - Les numéros des trames commençant cette connexion sont le 1, 2 et 3, du fait de la présence de SYN dans la 1, SYN ACK dans la 2 et enfin ACK dans la 3.
@@ -62,7 +62,7 @@
 
 - Voici un segment portant ces options TCP :
   
-   <img alt="image" src="https://github.com/user-attachments/assets/847e224b-d43f-4e53-affa-6a6936cc88c5" />
+  <img alt="image" src="https://github.com/user-attachments/assets/847e224b-d43f-4e53-affa-6a6936cc88c5" />
 
 - La longueur « de base » d'un en-tête TCP est 20 octets (donc quand le champ options est vide et vaut donc 0 octet). Puisqu'ici le champ des options a un poids de 12 octets, cela signifie qu'au total l'en-tête a un poids de 32 octets.
 
@@ -86,6 +86,19 @@
 | `Window Scale` | C'est l'option qui permet à l'un d'informer l'autre de sa « capacité de traitement », soit c'est ce paramètre qui va limiter la taille de segments TCP transmis pour éviter de surcharger la mémoire tampon d'un des pairs. [8][9]                                                                                            |
 | `No Operation` | Ce n'est pas vraiment une option. C'est simplement utilisé comme séparateur d'options. [10]                                                                                                                                                                                                                                   |
 
+## 5. Découverte d'UDP
+
+Voici une description du contenu de l'en-tête UDP : [11]
+
+| Champ            | # bits  | Usage                                                                                              |
+| ---------------- | ------- | -------------------------------------------------------------------------------------------------- |
+| Source Port      | 16 bits | Spécifie le port source depuis lequel part le segment.                                             |
+| Destination Port | 16 bits | Spécifie le port destination vers lequel le port UDP doit être acheminé.                           |
+| Length           | 16 bits | Spécifie la longueur totale du segment, en-tête compris.                                           |
+| Checksum         | 16 bits | Utilisé pour la détection d'erreurs. Il s'agit d'un nombre calculé sur base du contenu du segment. |
+
+Pour le filtre « follow UDP stream » de Wireshark, ce dernier ne se base pas sur un numéro de segment comme il le ferait avec TCP étant donné que UDP en est dépourvu. Cela signifie que pour UDP, il se content d'assembler les segments ensemble selon le moment où ils furent capturés. (Note : Cette information reste à confirmer.)
+
 ## Sources et bibliographie
 
 1. [What Does TCP DUP ACK Mean? | Baeldung on Computer Science](https://www.baeldung.com/cs/tcp-duplicate-acknowledgment-packet)
@@ -98,3 +111,4 @@
 8. [TCP window scale option - Wikipedia](https://en.wikipedia.org/wiki/TCP_window_scale_option)
 9. [What is TCP Window Scaling? - GeeksforGeeks](https://www.geeksforgeeks.org/computer-networks/what-is-tcp-window-scaling/)
 10. [TCP Header Anaylsis - Section 6: TCP Options](https://www.firewall.cx/networking/network-protocols/tcp-udp-protocol/tcp-options.html)
+11. [User Datagram Protocol - UDP - GeeksforGeeks](https://www.geeksforgeeks.org/computer-networks/user-datagram-protocol-udp/)
