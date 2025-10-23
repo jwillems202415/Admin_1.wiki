@@ -71,14 +71,56 @@ Note : Le trafic DNS analysé ici a été réalisé avec un ping vers example.co
 
 ## 4. Résolveur DNS
 
+1. Notre machine sait quelle serveur DNS contacter car, dans la majorité des cas, elle a demandé cette information à un serveur DHCP. Cette dernière peut effectivement être modifiée sur Linux. On peut soit le faire « comme tout le monde » et aller dans les divers menus de l'interface graphique, ou alors on ouvre le fichier `resolv.conf`, puis on y ajoute par exemple une entrée `nameserver 1.2.3.4`. [5]
 
+2. Comme dit plus tôt, cette information fut transmise à notre machine par un serveur DHCP lorsque celle-ci a émis une demande pour recevoir une adresse IP.
 
-## Sources et bibliographie
+3. - `/etc/hosts` ⇒ Autrefois ce fichier était très utilisé dans le but de traduire des adresses IP en des noms de domaine. Cependant, cette fonctionnalité est aujourd'hui assurée par le DNS. On peut encore se servir de ce fichier aujourd'hui pour faire des traductions plus « manuelles ». [1][6]
+   
+   - `/etc/host.conf` ⇒ Ce fichier sert à configurer comment le système résout les noms de domaine (quel ordre, via qui, avec quelle priorité…) [1]
+   
+   - `/etc/resolv.conf` ⇒ Ce fichier contient des paramètres qui concernent le résolveur de nom du système. [1]
+   
+   Le Chat nous donne le tableau de comparaison suivant : [1]
+   
+   | File               | Role                                                                                 | Example Use Case                                |
+   | ------------------ | ------------------------------------------------------------------------------------ | ----------------------------------------------- |
+   | `/etc/hosts`       | Maps hostnames to IPs (static entries).                                              | Blocking a site or testing locally.             |
+   | `/etc/host.conf`   | Configures **order** of hostname resolution (e.g., `/etc/hosts` first or DNS first). | Rarely used (replaced by `/etc/nsswitch.conf`). |
+   | `/etc/resolv.conf` | Configures **DNS servers** and search domains for resolution.                        | Setting Google DNS (`8.8.8.8`).                 |
 
-1. https://chat.mistral.ai/chat/4f67d787-2865-4b7f-a987-397b9a0bc3b5 (risque d'expiration fin 2025)
+4. Pour éditer le serveur DNS utilisé par le système, il faut d'abord ouvrir le fichier `/etc/resolv.conf` :
+   
+   ```shell
+   sudo nano /etc/resolv.con
+   ```
+   
+   Une fois que cela est fait, il faut rajouter l'entrée suivante :
+   
+   ```
+   nameserver 1.1.1.1
+   ```
+   
+   Puis sauver.
+   
+   **Démonstration**
+   
+   Avant le changement, en faisant un ping vers example.com :
+   
+   
+   
+   dddd
+   
+   ## Sources et bibliographie
 
-2. https://www.geeksforgeeks.org/computer-networks/network-time-protocol-ntp/
+https://chat.mistral.ai/chat/4f67d787-2865-4b7f-a987-397b9a0bc3b5 (risque d'expiration fin 2025)
 
-3. https://www.geeksforgeeks.org/computer-networks/dns-message-format/
+https://www.geeksforgeeks.org/computer-networks/network-time-protocol-ntp/
 
-4. https://www.geeksforgeeks.org/computer-networks/why-does-dns-use-udp-and-not-tcp/
+https://www.geeksforgeeks.org/computer-networks/dns-message-format/
+
+https://www.geeksforgeeks.org/computer-networks/why-does-dns-use-udp-and-not-tcp/
+
+https://www.malekal.com/changer-configuration-serveurs-dns-linux/#Modifier_les_DNS_dans_etcresolvconf
+
+https://linuxhandbook.com/etc-hosts-file/
