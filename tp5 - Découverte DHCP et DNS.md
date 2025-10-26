@@ -104,14 +104,107 @@ Note : Le trafic DNS analysé ici a été réalisé avec un ping vers example.co
    Puis sauver.
    
    **Démonstration**
+
+## 5. L'outil Dig
+
+1. La réponse suivante a été rédigée avec l'aide de l'outil *Le Chat*, de Mistral AI [6] :
    
-   Avant le changement, en faisant un ping vers example.com :
+   ![](/home/he202415/.var/app/com.github.marktext.marktext/config/marktext/images/2025-10-26-19-01-04-image.png)
    
+   **1. Informations de l'entête**
    
+   ```
+   ; <<>> DiG 9.18.39-0ubuntu0.24.04.2-Ubuntu <<>> www.ephec.be
+   ```
    
-   dddd
+   → Cette ligne nous montre la version de `dig` ainsi que la commande effectuée.
    
-   ## Sources et bibliographie
+   **2. Options globales**
+   
+   ```plaintext
+   ;; global options: +cmd
+   ```
+   
+   → Indique les options globales utilisées pour la requête
+   
+   **3. En-tête de la réponse**
+   
+   ```plaintext
+   ;; Got answer:
+   ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 39115
+   ```
+   
+   - **`Got answer`**: La requête a bien reçu une réponse.
+   
+   - **`opcode: QUERY`**: L'opération était une requête DNS standard.
+   
+   - **`status: NOERROR`**: La requête a été effectuée avec succès.
+   
+   - **`id: 39115`**: L'identifiant unique de cette requête.
+   
+   **4. Drapeaux**
+   
+   ```plaintext
+   ;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+   ```
+   
+   - **`qr`**: Query Response (ceci est une réponse et non pas une requête).
+   - **`rd`**: Recursion Desired (Le client demande au serveur de résoudre la requête en utilisant la récursion).
+   - **`ra`**: Recursion Available (Le serveur prendre en charge les requêtes récursives).
+   - **`QUERY: 1`**: 1 question a été demandée.
+   - **`ANSWER: 1`**: 1 réponse a été reçue.
+   - **`AUTHORITY: 0`**: Aucune entrée autoritaire n'a été retournée.
+   - **`ADDITIONAL: 1`**: 1 entrée additionnelle (e.g., EDNS) a été ajoutée.
+   
+   **5. Pseudo-section EDNS**
+   
+   ```plaintext
+   ;; OPT PSEUDOSECTION:
+   ; EDNS: version: 0, flags:; udp: 65494
+   ```
+   
+   - **EDNS**: Mécanismes d'extension pour DNS, utilisés pour augmenter la taille des paquets UDP afin d'obtenir des réponses plus volumineuses.
+   - **`udp: 65494`**: Taille maximale de la charge utile UDP prise en charge par le serveur.
+   
+   **6. Section de question**
+   
+   ```plaintext
+   ;; QUESTION SECTION:
+   ;www.ephec.be.                  IN      A
+   ```
+   
+   - **`www.ephec.be.`**: Le nom d'hôte faisant l'objet de la requête.
+   - **`IN`**: Classe internet (standard pour les requêtes DNS).
+   - **`A`**: Le type de requête (enregistrement A, qui associe un nom d'hôte à une adresse IPv4).
+   
+   **7. Section de la réponse**
+   
+   ```plaintext
+   ;; ANSWER SECTION:
+   www.ephec.be.           2592    IN      A       185.162.31.218
+   ```
+   
+   - **`www.ephec.be.`**: Le nom d'hote.
+   - **`2592`**: Le TTL (Time To Live) en secondes. Cette entrée expirera au bout de 2592 secondes (43,2 minutes).
+   - **`IN`**: Classe internet.
+   - **`A`**: Le type d'entrée (Ici adresse IPv4).
+   - **`185.162.31.218`**: L'adresse IPv4 de `www.ephec.be`.
+   
+   **8. Métadonnées de la requête**
+   
+   ```plaintext
+   ;; Query time: 11 msec
+   ;; SERVER: 127.0.0.53#53(127.0.0.53) (UDP)
+   ;; WHEN: Sun Oct 26 18:41:00 CET 2025
+   ;; MSG SIZE  rcvd: 57
+   ```
+   
+   - **`Query time: 11 msec`**: Le temps qui fut requis pour recevoir la réponse.
+   - **`SERVER: 127.0.0.53#53`**: Le serveur DNS ayant répondu à la requête (Ici, c'est le serveur DNS local sur le pot 53).
+   - **`WHEN: Sun Oct 26 18:41:00 CET 2025`**: Horodatage de la requête.
+   - **`MSG SIZE rcvd: 57`**: La taille en octets de la réponse.
+
+## Sources et bibliographie
 
 https://chat.mistral.ai/chat/4f67d787-2865-4b7f-a987-397b9a0bc3b5 (risque d'expiration fin 2025)
 
