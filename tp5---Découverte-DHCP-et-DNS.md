@@ -4,7 +4,7 @@
 
 1. Il s'agit d'UDP. Les ports utilisés sont les numéros 67 et 68.
    
-   ![](/home/he202415/.var/app/com.github.marktext.marktext/config/marktext/images/2025-10-16-15-42-09-image.png)
+   <img alt="image" src="https://github.com/user-attachments/assets/9559d841-2189-418f-857b-6a6747347cf6" />
 
 2. 
 
@@ -16,12 +16,12 @@
 | 4        | `192.168.0.1` | `192.168.0.10`    | `00:08:74:ad:f1:9b` | `00:0b:82:01:fc:42` | Le routeur confirme au client que l'adresse IP lui a bien été assignée.                                                                                                                                |
 
 3. Non. Dans les options de DHCP, on voit que le client réquisitionne l'adresse IP `0.0.0.0`, impliquant donc qu'il ne demande pas une adresse IP particulière. (information confirmée par Le Chat [1])
-   
-   ![](/home/he202415/.var/app/com.github.marktext.marktext/config/marktext/images/2025-10-23-11-28-42-image.png)
+    
+   <img alt="image" src="https://github.com/user-attachments/assets/08e2f01c-f5f2-4847-a36e-2d2f11abf3e9" />
 
 4. L'adresse IP `192.168.0.10` est assignée au client (1) pour un temps de 60 minutes (2).
    
-   ![](/home/he202415/.var/app/com.github.marktext.marktext/config/marktext/images/2025-10-23-11-31-20-image.png)
+   <img alt="image" src="https://github.com/user-attachments/assets/ffb2093e-0acb-454c-87f5-93325bdb4415" />
 
 5. Oui. En consultant la liste des paramètres de requête, on observe qu'il demande aussi :
    
@@ -33,7 +33,7 @@
    
    - L'adresse IP d'un serveur NTP [2].
    
-   ![](/home/he202415/.var/app/com.github.marktext.marktext/config/marktext/images/2025-10-23-11-35-41-image.png)
+   <img alt="image" src="https://github.com/user-attachments/assets/0e0cbd52-b881-4d11-9865-9e2eecfecc52" />
 
 6. Plusieurs autres informations sont transmises au client en plus de l'adresse IP offerte. On peut, parmi ces informations, relever ces dernières : [1]
    
@@ -49,7 +49,7 @@ Note : Le trafic DNS analysé ici a été réalisé avec un ping vers example.co
 
 1. L'en-tête DNS contient plusieurs champs : [3]
    
-   ![](/home/he202415/.var/app/com.github.marktext.marktext/config/marktext/images/2025-10-23-12-26-38-image.png)
+   <img alt="image" src="https://github.com/user-attachments/assets/80684f1c-7732-4dba-b9bf-415352e8e69f" />
    
    1. Identification ⇒ Constitué de 16 bits utilisés pour assurer que la réponse qui sera fourni est accordée avec la requête envoyée par le client (soit c'est ce qui permet de lier une réponse à une requête) ;
    
@@ -109,7 +109,7 @@ Note : Le trafic DNS analysé ici a été réalisé avec un ping vers example.co
 
 1. La réponse suivante a été rédigée avec l'aide de l'outil *Le Chat*, de Mistral AI [6] :
    
-   ![](/home/he202415/.var/app/com.github.marktext.marktext/config/marktext/images/2025-10-26-19-01-04-image.png)
+   <img alt="image" src="https://github.com/user-attachments/assets/13e6a92c-d057-48fa-803a-f2e391e1624f" />
    
    **1. Informations de l'entête**
    
@@ -202,7 +202,8 @@ Note : Le trafic DNS analysé ici a été réalisé avec un ping vers example.co
    - **`Query time: 11 msec`**: Le temps qui fut requis pour recevoir la réponse.
    - **`SERVER: 127.0.0.53#53`**: Le serveur DNS ayant répondu à la requête (Ici, c'est le serveur DNS local sur le pot 53).
    - **`WHEN: Sun Oct 26 18:41:00 CET 2025`**: Horodatage de la requête.
-   - **`MSG SIZE rcvd: 57`**: La taille en octets de la réponse.![](/home/he202415/.var/app/com.github.marktext.marktext/config/marktext/images/2025-10-26-19-02-40-image.png)
+   - **`MSG SIZE rcvd: 57`**: La taille en octets de la réponse.
+
 
 2. Pour citer la documentation du manuel Linux « *Bien que dig soit normalement utilisé avec des arguments en ligne de commande, il dispose également d'un mode batch permettant de lire les requêtes de recherche à partir d'un fichier. Un bref résumé de ses arguments et options en ligne de commande s'affiche lorsque l'option -h est spécifiée. Contrairement aux versions précédentes, l'implémentation BIND 9 de dig permet d'émettre plusieurs requêtes à partir de la ligne de commande.*
    
@@ -222,7 +223,7 @@ Note : Le trafic DNS analysé ici a été réalisé avec un ping vers example.co
       
       ⇒ Les serveurs racine renvoient les serveurs DNS faisant autorité pour `.be` :
       
-      ![](/home/he202415/.var/app/com.github.marktext.marktext/config/marktext/images/2025-10-27-10-46-11-image.png)
+      <img alt="image" src="https://github.com/user-attachments/assets/f0393ded-e29d-4a59-aac3-8904d1828ba0" />
    
    2. Interroger les serveurs DNS de `.be` pour `ephec.be` :
       
@@ -232,7 +233,7 @@ Note : Le trafic DNS analysé ici a été réalisé avec un ping vers example.co
       
       ⇒ Les serveurs DNS de `.be` renvoient les serveurs faisant autorité pour `ephec.be` :
       
-      ![](/home/he202415/.var/app/com.github.marktext.marktext/config/marktext/images/2025-10-27-10-50-26-image.png)
+      <img alt="image" src="https://github.com/user-attachments/assets/3e4cc65c-7912-44c9-a645-250a5c6b8d53" />
    
    3. Interroger les serveurs DNS de `ephec.be` pour `www.ephec.be` :
       
@@ -242,7 +243,7 @@ Note : Le trafic DNS analysé ici a été réalisé avec un ping vers example.co
       
       ⇒ Les serveurs DNS de `ephec.be` renvoient l’adresse IP de `www.ephec.be` :
       
-      ![](/home/he202415/.var/app/com.github.marktext.marktext/config/marktext/images/2025-10-27-10-52-41-image.png)
+      <img alt="image" src="https://github.com/user-attachments/assets/20860e78-c252-4e09-bf1a-234621727857" />
 
 4. Les commandes à effectuer ont été suggérées par l'outil Le Chat [6].
    
@@ -252,7 +253,7 @@ Note : Le trafic DNS analysé ici a été réalisé avec un ping vers example.co
      time dig @a.root-servers.net . NS
      ```
      
-     ![](/home/he202415/.var/app/com.github.marktext.marktext/config/marktext/images/2025-10-27-10-57-10-image.png)
+     <img alt="image" src="https://github.com/user-attachments/assets/52577169-11b0-42c3-a559-4290c1930d02" />
      
      **⇒ Temps écoulé : `0,055 s`.**
    
@@ -262,7 +263,7 @@ Note : Le trafic DNS analysé ici a été réalisé avec un ping vers example.co
      time dig +tcp @a.root-servers.net . NS
      ```
      
-     ![](/home/he202415/.var/app/com.github.marktext.marktext/config/marktext/images/2025-10-27-10-57-47-image.png)
+     <img alt="image" src="https://github.com/user-attachments/assets/be2d5ee9-40df-4eaf-8e2b-098ed32743d0" />
      
      **⇒ Temps écoulé : `0.072 s`**
 
