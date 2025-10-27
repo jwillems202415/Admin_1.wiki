@@ -202,18 +202,84 @@ Note : Le trafic DNS analysé ici a été réalisé avec un ping vers example.co
    - **`Query time: 11 msec`**: Le temps qui fut requis pour recevoir la réponse.
    - **`SERVER: 127.0.0.53#53`**: Le serveur DNS ayant répondu à la requête (Ici, c'est le serveur DNS local sur le pot 53).
    - **`WHEN: Sun Oct 26 18:41:00 CET 2025`**: Horodatage de la requête.
-   - **`MSG SIZE rcvd: 57`**: La taille en octets de la réponse.
+   - **`MSG SIZE rcvd: 57`**: La taille en octets de la réponse.![](/home/he202415/.var/app/com.github.marktext.marktext/config/marktext/images/2025-10-26-19-02-40-image.png)
+
+2. Pour citer la documentation du manuel Linux « *Bien que dig soit normalement utilisé avec des arguments en ligne de commande, il dispose également d'un mode batch permettant de lire les requêtes de recherche à partir d'un fichier. Un bref résumé de ses arguments et options en ligne de commande s'affiche lorsque l'option -h est spécifiée. Contrairement aux versions précédentes, l'implémentation BIND 9 de dig permet d'émettre plusieurs requêtes à partir de la ligne de commande.*
+   
+   *À moins qu'il ne soit demandé d'interroger un serveur de noms spécifique, dig essaiera chacun des serveurs répertoriés dans /etc/resolv.conf.*
+   
+   *Lorsque aucun argument ou option de ligne de commande n'est spécifié, dig effectuera une requête NS pour « . » (la racine).* » (Traduit avec DeepL.com (version gratuite)) [7]
+   
+   Cela signifie concrètement que l'utilisataire `dig` effecture une requête aux serveurs à la racine de toute la hiérarchie du DNS.
+
+3. Cette résolution a été réalisée avec l'aide de l'outil Le Chat [6].
+   
+   1. Trouver les serveurs DNS faisant autorité pour le domaine `.be` :
+      
+      ```shell
+      dig @a.root-servers.net be NS
+      ```
+      
+      ⇒ Les serveurs racine renvoient les serveurs DNS faisant autorité pour `.be` :
+      
+      ![](/home/he202415/.var/app/com.github.marktext.marktext/config/marktext/images/2025-10-27-10-46-11-image.png)
+   
+   2. Interroger les serveurs DNS de `.be` pour `ephec.be` :
+      
+      ```shell
+      dig @a.nsset.be ephec.be NS
+      ```
+      
+      ⇒ Les serveurs DNS de `.be` renvoient les serveurs faisant autorité pour `ephec.be` :
+      
+      ![](/home/he202415/.var/app/com.github.marktext.marktext/config/marktext/images/2025-10-27-10-50-26-image.png)
+   
+   3. Interroger les serveurs DNS de `ephec.be` pour `www.ephec.be` :
+      
+      ```shell
+      dig @ns1.belnet.be www.ephec.be A
+      ```
+      
+      ⇒ Les serveurs DNS de `ephec.be` renvoient l’adresse IP de `www.ephec.be` :
+      
+      ![](/home/he202415/.var/app/com.github.marktext.marktext/config/marktext/images/2025-10-27-10-52-41-image.png)
+
+4. Les commandes à effectuer ont été suggérées par l'outil Le Chat [6].
+   
+   - En utilisant UDP :
+     
+     ```shell
+     time dig @a.root-servers.net . NS
+     ```
+     
+     ![](/home/he202415/.var/app/com.github.marktext.marktext/config/marktext/images/2025-10-27-10-57-10-image.png)
+     
+     **⇒ Temps écoulé : `0,055 s`.**
+   
+   - En utilisant TCP :
+     
+     ```shell
+     time dig +tcp @a.root-servers.net . NS
+     ```
+     
+     ![](/home/he202415/.var/app/com.github.marktext.marktext/config/marktext/images/2025-10-27-10-57-47-image.png)
+     
+     **⇒ Temps écoulé : `0.072 s`**
 
 ## Sources et bibliographie
 
-https://chat.mistral.ai/chat/4f67d787-2865-4b7f-a987-397b9a0bc3b5 (risque d'expiration fin 2025)
+1. https://chat.mistral.ai/chat/4f67d787-2865-4b7f-a987-397b9a0bc3b5 (risque d'expiration fin 2025)
 
-https://www.geeksforgeeks.org/computer-networks/network-time-protocol-ntp/
+2. https://www.geeksforgeeks.org/computer-networks/network-time-protocol-ntp/
 
-https://www.geeksforgeeks.org/computer-networks/dns-message-format/
+3. https://www.geeksforgeeks.org/computer-networks/dns-message-format/
 
-https://www.geeksforgeeks.org/computer-networks/why-does-dns-use-udp-and-not-tcp/
+4. https://www.geeksforgeeks.org/computer-networks/why-does-dns-use-udp-and-not-tcp/
 
-https://www.malekal.com/changer-configuration-serveurs-dns-linux/#Modifier_les_DNS_dans_etcresolvconf
+5. https://www.malekal.com/changer-configuration-serveurs-dns-linux/#Modifier_les_DNS_dans_etcresolvconf
 
-https://linuxhandbook.com/etc-hosts-file/
+6. https://chat.mistral.ai/
+
+7. https://linuxhandbook.com/etc-hosts-file/
+
+8. https://linux.die.net/man/1/dig
