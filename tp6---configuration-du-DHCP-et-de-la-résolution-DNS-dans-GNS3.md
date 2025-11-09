@@ -40,7 +40,8 @@ on constate que la connexion internet fonctionne.
 
 > Note pour les gens ouvrant le labo sur leur propre instance de GNS3 (soit sur leur machine) plutôt que via la VM fournie → Vous devez remplacer le nuage représentant internet par un autre nœud : NAT
 > 
-> ![](/home/he202415/.var/app/com.github.marktext.marktext/config/marktext/images/2025-11-07-17-12-53-image.png)
+> <img alt="image" src="https://github.com/user-attachments/assets/4eb25e97-c9c9-42ba-97c5-a99f8c5515a6" />
+
 
 #### c. Test de la résolution DNS
 
@@ -81,11 +82,11 @@ dhcpd -cf /etc/dhcp/dhcpd.conf
 
 ✅ Le service a bien démarré :
 
-![](/home/he202415/.var/app/com.github.marktext.marktext/config/marktext/images/2025-11-07-17-33-26-image.png)
+<img alt="image" src="https://github.com/user-attachments/assets/d9e658a7-223a-4c79-8929-b65ddc88aa36" />
 
 ✅ Le service écoute sur le port n°962 :
 
-![](/home/he202415/.var/app/com.github.marktext.marktext/config/marktext/images/2025-11-07-17-34-41-image.png)
+<img alt="image" src="https://github.com/user-attachments/assets/c7cb58fc-6ae5-496b-b6bb-58bb8c5fa418" />
 
 ✅ Demande de bail DHCP effectuée sur le poste directeur :
 
@@ -96,17 +97,17 @@ dhclient
 
 ✅ On constate que l'échange DORA a bien eu lieu :
 
-![](/home/he202415/.var/app/com.github.marktext.marktext/config/marktext/images/2025-11-07-17-38-33-image.png)
+<img alt="image" src="https://github.com/user-attachments/assets/9c3f1446-ae01-4d7f-ae1c-09aaf8d00567" />
 
 ✅ Le client directeur a bien reçu une adresse IP :
 
-![](/home/he202415/.var/app/com.github.marktext.marktext/config/marktext/images/2025-11-07-17-41-25-image.png)
+<img alt="image" src="https://github.com/user-attachments/assets/94c10dd6-10b2-4dc2-bac8-9bf47cd159ae" />
 
 > Note : `ifconfig` est déprécié de nos jours. Privilégier `ip addr`.
 
 ✅ Le client parvient à joindre `8.8.8.8` :
 
-![](/home/he202415/.var/app/com.github.marktext.marktext/config/marktext/images/2025-11-07-17-43-18-image.png)
+<img alt="image" src="https://github.com/user-attachments/assets/b2b590a0-490d-408e-8540-38388191c429" />
 
 ## 4. Résolution DNS
 
@@ -314,13 +315,13 @@ Ajouter `-g` pour un démarrage en avant-plan.
 
 ✅ Le serveur a bien démarré :
 
-![](/home/he202415/.var/app/com.github.marktext.marktext/config/marktext/images/2025-11-09-14-18-03-image.png)
+<img alt="image" src="https://github.com/user-attachments/assets/05169392-0f30-4860-b486-19143cf7ec21" />
 
 **Test depuis un client**
 
 ✅ Bonne réponse depuis un client : (Il est possible que la première tentative échoue et qu'il faille réessayer)
 
-![](/home/he202415/.var/app/com.github.marktext.marktext/config/marktext/images/2025-11-09-14-20-25-image.png)
+<img alt="image" src="https://github.com/user-attachments/assets/17a6e4ba-fe5e-430a-8280-0a9c8e027645" />
 
 > Giga flemme de faire tout le brol avec Wireshark, désolé…
 
